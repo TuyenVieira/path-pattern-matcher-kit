@@ -33,3 +33,10 @@ A `Token` is one of:
 - `**` matches zero or more path segments, including empty ones.
 - The path is split on `/`, so `''` becomes `['']` (one empty segment) and `/a/b` starts with an empty segment. Leading and trailing slashes are significant.
 - There is no escaping. A literal segment that happens to be `*` or `**` cannot be expressed; if you need that, this library is the wrong tool.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
